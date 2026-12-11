@@ -26,3 +26,6 @@ coverage/
 # bundles do worker/seed (gerados no build da imagem)
 dist/
 
+
+# contexto local do Claude Code
+CLAUDE.local.md

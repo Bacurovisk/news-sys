@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Falha de segurança
+    url: https://github.com/Bacurovisk/news-sys/security/advisories/new
+    about: Reporte vulnerabilidades em privado, nunca em uma issue pública.
+  - name: Pedido de remoção de conteúdo
+    url: https://news.neojr.com/fontes
+    about: Veículos e autores pedem remoção pelo contato desta página.

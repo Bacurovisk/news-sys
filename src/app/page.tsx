@@ -14,8 +14,11 @@ import { UF_NAMES } from "@/lib/ufs";
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { q } = parseFilters(await searchParams);
-  return q ? { title: `Busca: ${q}`, robots: { index: false } } : {};
+  const { q, cursor } = parseFilters(await searchParams);
+  if (q) return { title: `Busca: ${q}`, robots: { index: false } };
+  // "Carregar mais" pages are ephemeral (the feed moves): keep them out of the index and end the crawl chain
+  if (cursor) return { robots: { index: false, follow: false } };
+  return {};
 }
 
 export default async function Home({ searchParams }: Props) {

@@ -220,6 +220,10 @@ Página única (`/`), renderizada no servidor e responsiva (mobile primeiro). O 
   - Com JavaScript, busca `/api/articles` e anexa os cards na mesma página.
   - Sem JavaScript, é um link `?cursor=…` que abre a página seguinte.
   - O cursor é keyset na listagem e offset na busca (até 200 resultados).
+- **SEO**:
+  - `/sitemap.xml` (`src/app/sitemap.ts`) lista só as páginas estáveis: `/`, uma página por categoria (`?cat=`), `/fontes` e `/doar`. É gerado a cada requisição a partir do banco, porque o build não tem acesso a ele.
+  - `/robots.txt` (`src/app/robots.ts`) bloqueia `/api/` e aponta o sitemap. Atrás do Cloudflare, o bloco de content signals dele aparece por cima.
+  - Páginas de "Carregar mais" (`?cursor=`) saem com `noindex, nofollow`, e o link do botão tem `rel="nofollow"`: o conteúdo delas muda o tempo todo. Buscas (`?q=`) saem com `noindex`.
 - **Busca e seletor de localização**: são formulários GET, então funcionam sem JavaScript; com JS, o seletor navega ao trocar de opção.
 - **Cards**:
   - Cada card leva à matéria original (`target="_blank" rel="noopener noreferrer"`).
@@ -321,3 +325,9 @@ docker compose --env-file /caminho/teste.env up -d --build
 - O rate limit fica em memória, no processo do app. É suficiente para uma instância só e zera quando o container reinicia.
 - As imagens são hotlink: se o veículo bloquear ou apagar a imagem, o card mostra o placeholder.
 - A CSP com nonce bloqueia scripts injetados pelo CDN. Se o site estiver atrás do Cloudflare, desligue Email Obfuscation, Rocket Loader e a injeção automática do Web Analytics.
+
+## Licença
+
+O código está sob a [licença MIT](LICENSE). Os títulos, resumos e imagens exibidos no site pertencem aos veículos de origem e não são cobertos por ela.
+
+Para contribuir, veja o [CONTRIBUTING.md](CONTRIBUTING.md). Falhas de segurança seguem o [SECURITY.md](SECURITY.md).

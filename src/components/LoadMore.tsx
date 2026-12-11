@@ -51,6 +51,7 @@ export function LoadMore({ search, initialCursor }: Props) {
         {cursor ? (
           <a
             href={`/?${params}`}
+            rel="nofollow"
             onClick={load}
             aria-disabled={status === "loading"}
             className="inline-flex h-10 items-center rounded-full border border-neutral-300 px-5 text-sm font-medium hover:bg-neutral-100 aria-disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
